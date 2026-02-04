@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mythic Cards RPG - Batalha de Cartas Épicas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="particles-container" id="particles"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <h1 class="logo">
+                    <i class="fas fa-dragon"></i>
+                    <span>Mythic</span>Cards
+                </h1>
+                <p class="logo-subtitle">RPG Card Battle</p>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="mainNav">
+                <button class="nav-btn" data-tab="create">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Criar Carta</span>
+                </button>
+                <button class="nav-btn" data-tab="battle">
+                    <i class="fas fa-fist-raised"></i>
+                    <span>Batalha</span>
+                </button>
+                <button class="nav-btn" data-tab="collection">
+                    <i class="fas fa-book"></i>
+                    <span>Coleção</span>
+                </button>
+                <button class="nav-btn" data-tab="trade">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Trocar</span>
+                </button>
+                <button class="nav-btn" data-tab="rules">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Como Jogar</span>
+                </button>
+            </nav>
+            
+            <div class="user-stats">
+                <div class="stat-badge">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-value" id="totalWinsHeader">0</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-icon">📊</span>
+                    <span class="stat-value" id="totalCardsHeader">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Seção: Criar Carta -->
+        <section id="create" class="tab-content active">
+            <div class="section-header">
+                <h2 class="section-title">Forjar Carta Lendária</h2>
+                <p class="section-subtitle">Conte uma história épica e crie uma carta poderosa</p>
+            </div>
+            
+            <div class="two-column-layout">
+                <div class="form-section">
+                    <div class="form-card">
+                        <div class="form-step active" id="step1">
+                            <h3><i class="fas fa-pen-nib"></i> Nome e História</h3>
+                            <div class="form-group">
+                                <label for="cardName">
+                                    <i class="fas fa-crown"></i> Nome do Herói
+                                    <span class="char-count" id="nameCount">0/30</span>
+                                </label>
+                                <input type="text" id="cardName" placeholder="Ex: Dragão de Cristal" maxlength="30">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardStory">
+                                    <i class="fas fa-scroll"></i> História do Herói
+                                    <span class="char-count" id="storyCount">0/500</span>
+                                </label>
+                                <textarea id="cardStory" 
+                                          placeholder="Conte a história épica do seu herói... Suas origens, poderes e destino..."
+                                          rows="6" maxlength="500"></textarea>
+                                <div class="hint">Escreva pelo menos 50 caracteres para uma história mais poderosa!</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardType">
+                                    <i class="fas fa-shield-alt"></i> Tipo do Herói
+                                </label>
+                                <div class="type-selector">
+                                    <div class="type-option active" data-type="warrior">
+                                        <i class="fas fa-sword"></i>
+                                        <span>Guerreiro</span>
+                                    </div>
+                                    <div class="type-option" data-type="mage">
+                                        <i class="fas fa-hat-wizard"></i>
+                                        <span>Mago</span>
+                                    </div>
+                                    <div class="type-option" data-type="rogue">
+                                        <i class="fas fa-user-ninja"></i>
+                                        <span>Ladino</span>
+                                    </div>
+                                    <div class="type-option" data-type="beast">
+                                        <i class="fas fa-paw"></i>
+                                        <span>Fera</span>
+                                    </div>
+                                    <div class="type-option" data-type="mystic">
+                                        <i class="fas fa-star"></i>
+                                        <span>Místico</span>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="cardType" value="warrior">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn-secondary" id="nextStep">
+                                    <i class="fas fa-arrow-right"></i> Definir Atributos
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-step" id="step2">
+                            <h3><i class="fas fa-chart-bar"></i> Atributos da Carta</h3>
+                            <p class="step-description">Distribua os pontos de poder (você tem 180 pontos totais)</p>
+                            
+                            <div class="stats-distribution">
+                                <div class="stat-slider-group">
+                                    <label for="cardAttack">
+                                        <i class="fas fa-bolt"></i> Ataque
+                                        <span class="stat-value-display" id="attackValue">60</span>
+                                    </label>
+                                    <input type="range" id="cardAttack" min="1" max="100" value="60" class="stat-slider">
+                                    <div class="slider-ticks">
+                                        <span>Fraco</span>
+                                        <span>Médio</span>
+                                        <span>Forte</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-slider-group">
+                                    <label for="cardDefense">
+                                        <i class="fas fa-shield-alt"></i> Defesa
+                                        <span class="stat-value-display" id="defenseValue">60</span>
+                                    </label>
+                                    <input type="range" id="cardDefense" min="1" max="100" value="60" class="stat-slider">
+                                    <div class="slider-ticks">
+                                        <span>Frágil</span>
+                                        <span>Resistente</span>
+                                        <span>Impenetrável</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-slider-group">
+                                    <label for="cardSpeed">
+                                        <i class="fas fa-wind"></i> Velocidade
+                                        <span class="stat-value-display" id="speedValue">60</span>
+                                    </label>
+                                    <input type="range" id="cardSpeed" min="1" max="100" value="60" class="stat-slider">
+                                    <div class="slider-ticks">
+                                        <span>Lento</span>
+                                        <span>Ágil</span>
+                                        <span>Relâmpago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="points-summary">
+                                    <div class="points-total">
+                                        <span>Pontos Restantes:</span>
+                                        <span class="points-value" id="remainingPoints">0</span>
+                                    </div>
+                                    <div class="points-warning" id="pointsWarning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span>Ajuste os valores para usar exatamente 180 pontos</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn-secondary" id="prevStep">
+                                    <i class="fas fa-arrow-left"></i> Voltar
+                                </button>
+                                <button class="btn-primary" id="generateCard">
+                                    <i class="fas fa-magic"></i> Forjar Carta
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-section">
+                    <div class="preview-header">
+                        <h3><i class="fas fa-eye"></i> Visualização</h3>
+                        <button class="btn-small" id="randomizeStats">
+                            <i class="fas fa-random"></i> Aleatório
+                        </button>
+                    </div>
+                    
+                    <div id="cardPreviewContainer" class="card-preview-container">
+                        <div class="empty-preview">
+                            <i class="fas fa-gem"></i>
+                            <p>Sua carta aparecerá aqui</p>
+                            <p class="small-text">Complete o formulário ao lado</p>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Dicas para uma Carta Poderosa:</h4>
+                        <ul>
+                            <li>Histórias detalhadas criam cartas mais raras</li>
+                            <li>Equilíbrio entre atributos é crucial</li>
+                            <li>O tipo afeta as vantagens em batalha</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Batalha -->
+        <section id="battle" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Arena de Batalha</h2>
+                <p class="section-subtitle">Escolha suas cartas e lute pela glória!</p>
+            </div>
+            
+            <div class="battle-controls">
+                <div class="control-group">
+                    <button class="btn-secondary" id="quickBattle">
+                        <i class="fas fa-bolt"></i> Batalha Rápida
+                    </button>
+                    <button class="btn-secondary" id="aiBattle">
+                        <i class="fas fa-robot"></i> VS IA
+                    </button>
+                    <button class="btn-secondary" id="tournamentMode">
+                        <i class="fas fa-trophy"></i> Torneio
+                    </button>
+                </div>
+            </div>
+            
+            <div class="battle-arena">
+                <div class="battle-side player-side">
+                    <div class="player-header">
+                        <h3 class="player-label">
+                            <i class="fas fa-user"></i> Seu Herói
+                            <span class="player-score" id="playerScore">0</span>
+                        </h3>
+                        <div class="health-bar" id="playerHealthBar">
+                            <div class="health-fill" style="width: 100%"></div>
+                            <span class="health-text" id="playerHealthText">100%</span>
+                        </div>
+                    </div>
+                    
+                    <div id="playerCard" class="battle-card-slot">
+                        <div class="empty-card-slot">
+                            <i class="fas fa-hand-pointer"></i>
+                            <p>Selecione uma carta da sua coleção</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-selector-container">
+                        <select id="playerCardSelect" class="card-selector">
+                            <option value="">Escolha sua carta...</option>
+                        </select>
+                        <div class="selector-info">
+                            <span id="playerCardInfo">Nenhuma carta selecionada</span>
+                        </div>
+                    </div>
+                    
+                    <div class="player-abilities" id="playerAbilities">
+                        <!-- Abilities will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="battle-middle">
+                    <div class="vs-badge">
+                        <span class="vs-text">VS</span>
+                        <div class="vs-effects"></div>
+                    </div>
+                    
+                    <div class="battle-controls-center">
+                        <button id="startBattle" class="btn-battle" disabled>
+                            <i class="fas fa-fist-raised"></i> Iniciar Batalha
+                        </button>
+                        <button id="simulateBattle" class="btn-secondary" disabled>
+                            <i class="fas fa-forward"></i> Simular
+                        </button>
+                    </div>
+                    
+                    <div class="round-counter">
+                        <span>Rodada: <strong id="currentRound">1</strong></span>
+                        <div class="round-dots" id="roundDots">
+                            <div class="round-dot active"></div>
+                            <div class="round-dot"></div>
+                            <div class="round-dot"></div>
+                            <div class="round-dot"></div>
+                            <div class="round-dot"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="battleLog" class="battle-log">
+                        <div class="log-header">
+                            <h4><i class="fas fa-scroll"></i> Log de Batalha</h4>
+                            <button class="btn-small" id="clearLog">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="log-content" id="logContent">
+                            <div class="log-entry system">
+                                <span class="log-time">[00:00]</span>
+                                <span class="log-text">Aguardando início da batalha...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="battle-side opponent-side">
+                    <div class="player-header">
+                        <h3 class="player-label">
+                            <i class="fas fa-robot"></i> Oponente
+                            <span class="player-score" id="opponentScore">0</span>
+                        </h3>
+                        <div class="health-bar" id="opponentHealthBar">
+                            <div class="health-fill" style="width: 100%"></div>
+                            <span class="health-text" id="opponentHealthText">100%</span>
+                        </div>
+                    </div>
+                    
+                    <div id="opponentCard" class="battle-card-slot">
+                        <div class="empty-card-slot">
+                            <i class="fas fa-shield-alt"></i>
+                            <p>Selecione uma carta oponente</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-selector-container">
+                        <select id="opponentCardSelect" class="card-selector">
+                            <option value="">Escolha oponente...</option>
+                        </select>
+                        <div class="selector-info">
+                            <span id="opponentCardInfo">Nenhuma carta selecionada</span>
+                        </div>
+                    </div>
+                    
+                    <div class="player-abilities" id="opponentAbilities">
+                        <!-- Abilities will be inserted here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div id="battleResult" class="battle-result">
+                <!-- Battle result will appear here -->
+            </div>
+            
+            <div class="battle-history">
+                <h3><i class="fas fa-history"></i> Histórico de Batalhas</h3>
+                <div id="battleHistoryList" class="history-list">
+                    <!-- Battle history will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Coleção -->
+        <section id="collection" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Sua Coleção</h2>
+                <p class="section-subtitle">Todas as suas cartas lendárias</p>
+            </div>
+            
+            <div class="collection-stats">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <span class="stat-number" id="totalCards">0</span>
+                    <span class="stat-label">Cartas Totais</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <span class="stat-number" id="totalWins">0</span>
+                    <span class="stat-label">Vitórias</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span class="stat-number" id="rareCards">0</span>
+                    <span class="stat-label">Cartas Raras</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <span class="stat-number" id="totalPower">0</span>
+                    <span class="stat-label">Poder Total</span>
+                </div>
+            </div>
+            
+            <div class="collection-controls">
+                <div class="filter-controls">
+                    <select id="filterType" class="filter-select">
+                        <option value="all">Todos os Tipos</option>
+                        <option value="warrior">Guerreiro</option>
+                        <option value="mage">Mago</option>
+                        <option value="rogue">Ladino</option>
+                        <option value="beast">Fera</option>
+                        <option value="mystic">Místico</option>
+                    </select>
+                    
+                    <select id="filterSort" class="filter-select">
+                        <option value="newest">Mais Recentes</option>
+                        <option value="oldest">Mais Antigas</option>
+                        <option value="strongest">Mais Fortes</option>
+                        <option value="weakest">Mais Fracas</option>
+                        <option value="name">Nome A-Z</option>
+                    </select>
+                    
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchCards" placeholder="Buscar carta...">
+                    </div>
+                </div>
+                
+                <button class="btn-secondary" id="exportCollection">
+                    <i class="fas fa-download"></i> Exportar Coleção
+                </button>
+            </div>
+            
+            <div id="collectionGrid" class="collection-grid">
+                <div class="empty-collection">
+                    <div class="empty-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Coleção Vazia</h3>
+                    <p>Crie sua primeira carta na aba "Criar Carta"</p>
+                    <button class="btn-secondary" data-tab="create">
+                        <i class="fas fa-plus"></i> Criar Primeira Carta
+                    </button>
+                </div>
+            </div>
+            
+            <div class="collection-summary">
+                <p>Mostrando <span id="showingCount">0</span> de <span id="totalCount">0</span> cartas</p>
+            </div>
+        </section>
+
+        <!-- Seção: Trocar -->
+        <section id="trade" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Centro de Trocas</h2>
+                <p class="section-subtitle">Compartilhe e troque cartas com outros jogadores</p>
+            </div>
+            
+            <div class="trade-actions">
+                <div class="trade-card">
+                    <div class="trade-header">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Compartilhar Carta</h3>
+                    </div>
+                    <div class="trade-content">
+                        <select id="shareCardSelect" class="card-selector">
+                            <option value="">Escolha uma carta...</option>
+                        </select>
+                        
+                        <div class="share-options">
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="allowCopy" checked>
+                                <span>Permitir cópia</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="allowTrade">
+                                <span>Permitir troca</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="expireLink">
+                                <span>Expirar em 7 dias</span>
+                            </label>
+                        </div>
+                        
+                        <button id="shareCard" class="btn-primary">
+                            <i class="fas fa-link"></i> Gerar Link de Compartilhamento
+                        </button>
+                        
+                        <div id="shareResult" class="share-result">
+                            <!-- Share result will appear here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trade-card">
+                    <div class="trade-header">
+                        <i class="fas fa-download"></i>
+                        <h3>Importar Carta</h3>
+                    </div>
+                    <div class="trade-content">
+                        <textarea id="importData" placeholder="Cole o código da carta aqui..." rows="5"></textarea>
+                        
+                        <div class="import-options">
+                            <button class="btn-small" id="scanQR">
+                                <i class="fas fa-qrcode"></i> Ler QR Code
+                            </button>
+                            <button class="btn-small" id="pasteFromClipboard">
+                                <i class="fas fa-paste"></i> Colar da Área de Transferência
+                            </button>
+                        </div>
+                        
+                        <button id="importCard" class="btn-primary">
+                            <i class="fas fa-file-import"></i> Importar Carta
+                        </button>
+                        
+                        <div id="importResult" class="import-result">
+                            <!-- Import result will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trade-marketplace">
+                <div class="marketplace-header">
+                    <h3><i class="fas fa-store"></i> Mercado de Cartas</h3>
+                    <div class="marketplace-stats">
+                        <span><i class="fas fa-users"></i> <span id="onlineTraders">0</span> trocadores online</span>
+                        <span><i class="fas fa-exchange-alt"></i> <span id="availableTrades">0</span> trocas disponíveis</span>
+                    </div>
+                </div>
+                
+                <div class="marketplace-controls">
+                    <button class="btn-secondary active" data-filter="all">
+                        <i class="fas fa-th"></i> Todas
+                    </button>
+                    <button class="btn-secondary" data-filter="warrior">
+                        <i class="fas fa-sword"></i> Guerreiros
+                    </button>
+                    <button class="btn-secondary" data-filter="mage">
+                        <i class="fas fa-hat-wizard"></i> Magos
+                    </button>
+                    <button class="btn-secondary" data-filter="rare">
+                        <i class="fas fa-crown"></i> Raras
+                    </button>
+                </div>
+                
+                <div id="marketplaceGrid" class="marketplace-grid">
+                    <div class="empty-marketplace">
+                        <i class="fas fa-store-slash"></i>
+                        <h3>Mercado Vazio</h3>
+                        <p>Nenhuma carta disponível para troca no momento</p>
+                        <button class="btn-secondary" id="refreshMarketplace">
+                            <i class="fas fa-sync"></i> Atualizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trade-tutorial">
+                <h4><i class="fas fa-graduation-cap"></i> Como funciona o mercado:</h4>
+                <ol>
+                    <li>Compartilhe suas cartas para gerar links únicos</li>
+                    <li>Cole códigos de outros jogadores para importar cartas</li>
+                    <li>Cartas importadas não podem ser usadas em batalhas oficiais</li>
+                    <li>Troque cartas com amigos para completar sua coleção</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Seção: Como Jogar -->
+        <section id="rules" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Como Jogar</h2>
+                <p class="section-subtitle">Aprenda as regras e torne-se um mestre das cartas!</p>
+            </div>
+            
+            <div class="rules-container">
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Criando Cartas</h3>
+                        <ul>
+                            <li>Escreva uma história épica para seu herói</li>
+                            <li>Distribua 180 pontos entre os atributos</li>
+                            <li>Escolha um tipo que combine com sua estratégia</li>
+                            <li>Histórias mais longas criam cartas mais raras</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">
+                            <i class="fas fa-fist-raised"></i>
+                        </div>
+                        <h3>Batalhando</h3>
+                        <ul>
+                            <li>Escolha uma carta da sua coleção</li>
+                            <li>Selecione um oponente da coleção ou IA</li>
+                            <li>A velocidade determina quem ataca primeiro</li>
+                            <li>O ataque causa dano, a defesa reduz dano</li>
+                            <li>Ganha quem reduzir os pontos de vida do oponente a zero</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Trocando Cartas</h3>
+                        <ul>
+                            <li>Compartilhe links únicos de suas cartas</li>
+                            <li>Importe cartas de outros jogadores</li>
+                            <li>Cartas importadas são marcadas como "trocadas"</li>
+                            <li>Complete coleções raras trocando com amigos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rule-card">
+                        <div class="rule-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Dicas Avançadas</h3>
+                        <ul>
+                            <li>Guerreiros: +10% de defesa em batalha</li>
+                            <li>Magos: +10% de ataque em batalha</li>
+                            <li>Ladinos: +15% de velocidade em batalha</li>
+                            <li>Ferast: Atacam duas vezes por rodada</li>
+                            <li>Místicos: Recuperam 5% de vida por rodada</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="attribute-guide">
+                    <h3><i class="fas fa-chart-line"></i> Guia de Atributos</h3>
+                    <div class="attribute-list">
+                        <div class="attribute-item">
+                            <span class="attribute-icon">⚔️</span>
+                            <div class="attribute-info">
+                                <strong>Ataque (ATQ)</strong>
+                                <p>Determina o dano causado por golpe</p>
+                            </div>
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-icon">🛡️</span>
+                            <div class="attribute-info">
+                                <strong>Defesa (DEF)</strong>
+                                <p>Reduz o dano recebido dos ataques</p>
+                            </div>
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-icon">⚡</span>
+                            <div class="attribute-info">
+                                <strong>Velocidade (VEL)</strong>
+                                <p>Determina quem ataca primeiro na rodada</p>
+                            </div>
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-icon">💫</span>
+                            <div class="attribute-info">
+                                <strong>Poder Total</strong>
+                                <p>Soma de todos os atributos (máx 300)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para resultados -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Resultado da Batalha</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="modalAction">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification" class="notification hidden"></div>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Carregando...</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Mythic Cards RPG v2.0 | Criado com <i class="fas fa-heart" style="color: #ff4757;"></i> por amantes de RPG</p>
+            <p class="footer-links">
+                <a href="#" onclick="showNotification('Recurso em desenvolvimento!', 'info')">
+                    <i class="fas fa-bug"></i> Reportar Bug
+                </a>
+                <a href="#" onclick="showNotification('Em breve!', 'info')">
+                    <i class="fas fa-question-circle"></i> Ajuda
+                </a>
+                <a href="#" onclick="resetGame()">
+                    <i class="fas fa-redo"></i> Reiniciar Jogo
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
